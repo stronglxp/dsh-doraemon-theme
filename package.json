@@ -1,0 +1,34 @@
+{
+  "name": "dsh-doraemon-theme",
+  "version": "1.0.0",
+  "description": "Recolors DeepSeek Harness accents to Doraemon blue and paints a Doraemon illustration behind the sidebar and conversation.",
+  "type": "module",
+  "author": "stronglxp",
+  "license": "MIT",
+  "keywords": ["doraemon", "theme", "skin", "dsh-plugin"],
+  "engines": { "dsh": "^0.2.3-alpha.3" },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/stronglxp/dsh-doraemon-theme.git"
+  },
+  "homepage": "https://github.com/stronglxp/dsh-doraemon-theme#readme",
+  "bugs": {
+    "url": "https://github.com/stronglxp/dsh-doraemon-theme/issues"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./assets/doraemon.jpg": "./doraemon.jpg"
+  },
+  "files": ["index.js", "client.js", "cordis.patch.yml", "locale/*.json", "icon.svg", "doraemon.jpg", "docs"],
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": ["@deepseek-ai/dsh-client-ui-theme", "@deepseek-ai/dsh-client-ui-conversation"]
+    }
+  }
+}
