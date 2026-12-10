@@ -1,5 +1,7 @@
 # dsh-doraemon-theme
 
+![Doraemon theme preview](screenshots/iShot_2026-12-10_21.40.34.png)
+
 A Doraemon theme for DeepSeek Harness: recolors the app's accents to Doraemon blue in light and dark modes, and paints a Doraemon illustration behind the left sidebar and the conversation (blank home and history alike), with a translucent wash so text stays legible.
 
 哆啦A梦主题：把 DeepSeek Harness 的强调色重着色为哆啦A梦蓝（浅色/深色均适配），并在左侧菜单栏与会话区后方铺上哆啦A梦插画，带一层半透明底色以保证文字可读。
