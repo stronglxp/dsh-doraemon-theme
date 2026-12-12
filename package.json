@@ -1,12 +1,11 @@
 {
   "name": "dsh-doraemon-theme",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Recolors DeepSeek Harness accents to Doraemon blue and paints a Doraemon illustration behind the sidebar and conversation.",
   "type": "module",
   "author": "stronglxp",
   "license": "MIT",
   "keywords": ["doraemon", "theme", "skin", "dsh-plugin"],
-  "engines": { "dsh": "^0.2.3-alpha.3" },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/stronglxp/dsh-doraemon-theme.git"

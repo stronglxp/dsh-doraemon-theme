@@ -8,22 +8,14 @@ A Doraemon theme for DeepSeek Harness: recolors the app's accents to Doraemon bl
 
 ## Install / 安装
 
-From GitHub (source) / 从 GitHub 源码安装:
+In Desktop, open **Plugins → Add plugin** and enter `dsh-doraemon-theme`. To test a local checkout, enter its absolute directory path.
+
+桌面端打开「插件 → 添加插件」，输入 `dsh-doraemon-theme`。本地测试时可输入插件目录的绝对路径。
+
+For the Web profile / Web 版安装命令
 
 ```sh
-dsh plugin add https://github.com/stronglxp/dsh-doraemon-theme
-```
-
-From npm (once published) / 从 npm 安装（发布后）:
-
-```sh
-dsh plugin add dsh-doraemon-theme
-```
-
-From a GitHub Release tarball / 从 GitHub Release 预构建包安装:
-
-```sh
-dsh plugin add https://github.com/stronglxp/dsh-doraemon-theme/releases/download/v1.0.0/dsh-doraemon-theme-1.0.0.tgz
+dsh plugin --profile web add dsh-doraemon-theme
 ```
 
 ## Usage / 使用
@@ -31,6 +23,25 @@ dsh plugin add https://github.com/stronglxp/dsh-doraemon-theme/releases/download
 After installing, enable it on the **Plugins** page. Turn it off there to restore the default appearance.
 
 安装后在「插件」页启用即可；在那里关闭即可恢复默认外观。
+
+## Release / 发布
+
+Configure [npm Trusted Publishing](https://docs.npmjs.com/trusted-publishers/) for `dsh-doraemon-theme` once. Select GitHub Actions, owner `stronglxp`, repository `dsh-doraemon-theme`, workflow `release.yml`, and leave the environment empty. No npm token is required.
+
+首次发布前，在 npm 包设置的 Trusted Publisher 中选择 GitHub Actions，填写所有者 `stronglxp`、仓库 `dsh-doraemon-theme`、工作流文件 `release.yml`，环境留空。无需保存 npm 令牌。
+
+After testing the theme, commit the new stable version and push the commit. Run these commands at that commit to publish the same archive to npm and GitHub Releases.
+
+测试主题后，提交新版本并推送。在该提交上运行以下命令，将同一个安装包发布到 npm 和 GitHub Releases。
+
+```sh
+tag="v$(node -p "require('./package.json').version")"
+git tag "$tag" && git push origin "$tag"
+```
+
+If GitHub publication fails after npm succeeds, rerun the workflow. It checks the npm archive integrity before continuing.
+
+如果 npm 已发布而 GitHub 发布失败，可重新运行工作流。工作流会先核对 npm 包的完整性再继续。
 
 ## License / 许可证
 

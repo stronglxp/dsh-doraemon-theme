@@ -1,0 +1,67 @@
+name: Release theme
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+  id-token: write
+
+concurrency: release-theme
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+
+      - name: Validate tag and pack
+        run: |
+          version=$(node -p "require('./package.json').version")
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ && "$GITHUB_REF_NAME" == "v$version" ]] || {
+            echo "::error::Expected stable release tag v$version"
+            exit 1
+          }
+          node --check index.js
+          node --check client.js
+          npm pack --ignore-scripts
+          archive="dsh-doraemon-theme-$version.tgz"
+          tar -tzf "$archive" > "$RUNNER_TEMP/files"
+          for file in package.json index.js client.js cordis.patch.yml locale/{en,zh}.json icon.svg doraemon.jpg; do
+            grep -Fx "package/$file" "$RUNNER_TEMP/files"
+          done
+          echo "ARCHIVE=$archive" >> "$GITHUB_ENV"
+
+      - name: Publish to npm or verify a previous attempt
+        run: |
+          url="https://registry.npmjs.org/dsh-doraemon-theme/${GITHUB_REF_NAME#v}"
+          status=$(curl -sS -o "$RUNNER_TEMP/version.json" -w '%{http_code}' "$url")
+          case "$status" in
+            404) npm publish "$ARCHIVE" --access public --registry=https://registry.npmjs.org ;;
+            200)
+              expected=$(jq -er '.dist.integrity' "$RUNNER_TEMP/version.json")
+              actual="sha512-$(openssl dgst -sha512 -binary "$ARCHIVE" | openssl base64 -A)"
+              [[ "$expected" == "$actual" ]] || {
+                echo "::error::Published npm archive differs from this build"
+                exit 1
+              }
+              ;;
+            *) echo "::error::npm registry returned HTTP $status"; exit 1 ;;
+          esac
+
+      - name: Attach the same package to GitHub Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "$GITHUB_REF_NAME" >/dev/null; then
+            gh release upload "$GITHUB_REF_NAME" "$ARCHIVE" --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" "$ARCHIVE" --verify-tag --generate-notes
+          fi
